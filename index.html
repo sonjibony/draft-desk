@@ -19,8 +19,11 @@
   <button id="cleanBtn">Clean caption</button>
   <button id="copyBtn">Copy caption</button>
   <button id="hookBtn">Random hook</button>
+  <button id="saveBtn">Save draft</button>
   <p id="stats" class="meta">0 characters · 0 hashtags</p>
   <p id="message" class="meta"></p>
+  <h2>Saved drafts</h2>
+  <div id="drafts"></div>
   <script>
     const caption = document.getElementById("caption");
     const stats = document.getElementById("stats");
@@ -57,6 +60,28 @@
       updateStats();
       message.textContent = "Hook added at the top.";
     });
+    const draftsBox = document.getElementById("drafts");
+    function getDrafts() { return JSON.parse(localStorage.getItem("draftDeskDrafts") || "[]"); }
+    function renderDrafts() {
+      const drafts = getDrafts();
+      draftsBox.innerHTML = drafts.length ? "" : '<p class="meta">No saved drafts yet.</p>';
+      drafts.forEach((draft, index) => {
+        const card = document.createElement("div");
+        card.style.cssText = "border:1px solid #333;border-radius:12px;padding:12px;margin:10px 0;background:#181818;white-space:pre-wrap";
+        card.textContent = draft;
+        card.addEventListener("click", () => { caption.value = draft; updateStats(); });
+        draftsBox.appendChild(card);
+      });
+    }
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      if (!caption.value.trim()) { message.textContent = "Write a caption first."; return; }
+      const drafts = getDrafts();
+      drafts.unshift(caption.value);
+      localStorage.setItem("draftDeskDrafts", JSON.stringify(drafts));
+      renderDrafts();
+      message.textContent = "Draft saved in this browser.";
+    });
+    renderDrafts();
     caption.addEventListener("input", updateStats);
   </script>
 </body>
