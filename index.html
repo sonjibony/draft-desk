@@ -29,6 +29,7 @@
     <option value="agency">Agency / Marketing</option>
   </select>
   <button id="hashtagBtn">Generate hashtags</button>
+  <button id="captionBtn">Generate caption</button>
   <p id="stats" class="meta">0 characters · 0 hashtags</p>
   <p id="message" class="meta"></p>
   <h2>Saved drafts</h2>
@@ -100,6 +101,19 @@
       updateStats();
       message.textContent = "Hashtags added for " + niche + ".";
     });
+    const captionBank = {
+      salon: "Fresh look, soft confidence. Book your appointment today and let your hair do the talking.",
+      cafe: "Good coffee, warm food, slow moments. Visit us today and make it your little break.",
+      car: "Clean, checked and ready to drive. Message us to book a test drive before it is gone.",
+      boutique: "New arrival alert. Limited pieces, easy styling, made for your everyday pretty days. DM to order.",
+      agency: "Your brand does not need more noise. It needs a clear message, consistent posts and a plan that sells."
+    };
+    document.getElementById("captionBtn").addEventListener("click", () => {
+      const niche = document.getElementById("niche").value;
+      caption.value = captionBank[niche];
+      updateStats();
+      message.textContent = "Caption generated for " + niche + ". Edit it in your voice.";
+    });
     renderDrafts();
           message.textContent = "Draft deleted.";
         });
@@ -126,6 +140,19 @@
       updateStats();
       message.textContent = "Hashtags added for " + niche + ".";
     });
+    const captionBank = {
+      salon: "Fresh look, soft confidence. Book your appointment today and let your hair do the talking.",
+      cafe: "Good coffee, warm food, slow moments. Visit us today and make it your little break.",
+      car: "Clean, checked and ready to drive. Message us to book a test drive before it is gone.",
+      boutique: "New arrival alert. Limited pieces, easy styling, made for your everyday pretty days. DM to order.",
+      agency: "Your brand does not need more noise. It needs a clear message, consistent posts and a plan that sells."
+    };
+    document.getElementById("captionBtn").addEventListener("click", () => {
+      const niche = document.getElementById("niche").value;
+      caption.value = captionBank[niche];
+      updateStats();
+      message.textContent = "Caption generated for " + niche + ". Edit it in your voice.";
+    });
     renderDrafts();
       message.textContent = "Draft saved in this browser.";
     });
@@ -142,6 +169,19 @@
       caption.value = caption.value.trim() + "\n\n" + tags;
       updateStats();
       message.textContent = "Hashtags added for " + niche + ".";
+    });
+    const captionBank = {
+      salon: "Fresh look, soft confidence. Book your appointment today and let your hair do the talking.",
+      cafe: "Good coffee, warm food, slow moments. Visit us today and make it your little break.",
+      car: "Clean, checked and ready to drive. Message us to book a test drive before it is gone.",
+      boutique: "New arrival alert. Limited pieces, easy styling, made for your everyday pretty days. DM to order.",
+      agency: "Your brand does not need more noise. It needs a clear message, consistent posts and a plan that sells."
+    };
+    document.getElementById("captionBtn").addEventListener("click", () => {
+      const niche = document.getElementById("niche").value;
+      caption.value = captionBank[niche];
+      updateStats();
+      message.textContent = "Caption generated for " + niche + ". Edit it in your voice.";
     });
     renderDrafts();
     caption.addEventListener("input", updateStats);
