@@ -18,6 +18,7 @@
   <br />
   <button id="cleanBtn">Clean caption</button>
   <button id="copyBtn">Copy caption</button>
+  <button id="polishBtn">Polish grammar</button>
   <button id="hookBtn">Random hook</button>
   <button id="saveBtn">Save draft</button>
   <p class="meta">Choose business type for hashtags, hooks and caption ideas.</p>
@@ -39,7 +40,14 @@
     const stats = document.getElementById("stats");
     const message = document.getElementById("message");
     function cleanCaption(text) {
-      return text.trim().replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n");
+      const seen = new Set();
+      const withoutDuplicateHashtags = text.replace(/#\w+/g, (tag) => {
+        const key = tag.toLowerCase();
+        if (seen.has(key)) return "";
+        seen.add(key);
+        return tag;
+      });
+      return withoutDuplicateHashtags.trim().replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n");
     }
     function updateStats() {
       const text = caption.value;
@@ -50,6 +58,20 @@
       caption.value = cleanCaption(caption.value);
       updateStats();
       message.textContent = "Caption cleaned.";
+    });
+    function polishCaption(text) {
+      const fixes = { "i": "I", "im": "I'm", "dont": "don't", "cant": "can't", "wont": "won't", "teh": "the", "recieve": "receive", "seperate": "separate", "occured": "occurred", "availible": "available", "tomorow": "tomorrow", "beautfull": "beautiful", "resturant": "restaurant", "saloon": "salon", "hashtage": "hashtag" };
+      let polished = cleanCaption(text);
+      polished = polished.replace(/\b\w+\b/g, (word) => fixes[word.toLowerCase()] || word);
+      polished = polished.replace(/\s+([,.!?])/g, "$1").replace(/([,.!?])(\S)/g, "$1 $2");
+      polished = polished.replace(/(^|[.!?]\s+)([a-z])/g, (m, start, letter) => start + letter.toUpperCase());
+      if (polished && !/[.!?]$/.test(polished.trim())) polished = polished.trim() + ".";
+      return polished;
+    }
+    document.getElementById("polishBtn").addEventListener("click", () => {
+      caption.value = polishCaption(caption.value);
+      updateStats();
+      message.textContent = "Polished spelling, spacing and sentence starts.";
     });
     document.getElementById("copyBtn").addEventListener("click", async () => {
       if (!caption.value.trim()) { message.textContent = "Write a caption first."; return; }
