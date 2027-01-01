@@ -20,6 +20,15 @@
   <button id="copyBtn">Copy caption</button>
   <button id="hookBtn">Random hook</button>
   <button id="saveBtn">Save draft</button>
+  <p class="meta">Choose business type for hashtags, hooks and caption ideas.</p>
+  <select id="niche" style="padding:10px;border-radius:999px;background:#1c1c1c;color:#fff;border:1px solid #444">
+    <option value="salon">Salon / Beauty</option>
+    <option value="cafe">Cafe / Restaurant</option>
+    <option value="car">Car Dealer / Auto</option>
+    <option value="boutique">Boutique / Fashion</option>
+    <option value="agency">Agency / Marketing</option>
+  </select>
+  <button id="hashtagBtn">Generate hashtags</button>
   <p id="stats" class="meta">0 characters · 0 hashtags</p>
   <p id="message" class="meta"></p>
   <h2>Saved drafts</h2>
@@ -76,7 +85,21 @@
         del.addEventListener("click", () => {
           const next = getDrafts().filter((_, i) => i !== index);
           localStorage.setItem("draftDeskDrafts", JSON.stringify(next));
-          renderDrafts();
+          const hashtagBank = {
+      salon: ["#SalonLife", "#BeautyStudio", "#HairCare", "#GlowUp", "#BookNow", "#SelfCareDay"],
+      cafe: ["#CafeVibes", "#CoffeeTime", "#FoodieFinds", "#BrunchSpot", "#LocalCafe", "#TasteTheMoment"],
+      car: ["#CarDealer", "#UsedCars", "#DriveHome", "#CarShopping", "#AutoLife", "#TestDrive"],
+      boutique: ["#BoutiqueStyle", "#NewArrival", "#ShopLocal", "#OOTD", "#FashionFinds", "#LimitedStock"],
+      agency: ["#BrandStrategy", "#SocialMediaMarketing", "#SmallBusiness", "#ContentMarketing", "#GrowYourBrand", "#MarketingTips"]
+    };
+    document.getElementById("hashtagBtn").addEventListener("click", () => {
+      const niche = document.getElementById("niche").value;
+      const tags = hashtagBank[niche].join(" ");
+      caption.value = caption.value.trim() + "\n\n" + tags;
+      updateStats();
+      message.textContent = "Hashtags added for " + niche + ".";
+    });
+    renderDrafts();
           message.textContent = "Draft deleted.";
         });
         card.append(text, del);
@@ -88,8 +111,36 @@
       const drafts = getDrafts();
       drafts.unshift(caption.value);
       localStorage.setItem("draftDeskDrafts", JSON.stringify(drafts));
-      renderDrafts();
+      const hashtagBank = {
+      salon: ["#SalonLife", "#BeautyStudio", "#HairCare", "#GlowUp", "#BookNow", "#SelfCareDay"],
+      cafe: ["#CafeVibes", "#CoffeeTime", "#FoodieFinds", "#BrunchSpot", "#LocalCafe", "#TasteTheMoment"],
+      car: ["#CarDealer", "#UsedCars", "#DriveHome", "#CarShopping", "#AutoLife", "#TestDrive"],
+      boutique: ["#BoutiqueStyle", "#NewArrival", "#ShopLocal", "#OOTD", "#FashionFinds", "#LimitedStock"],
+      agency: ["#BrandStrategy", "#SocialMediaMarketing", "#SmallBusiness", "#ContentMarketing", "#GrowYourBrand", "#MarketingTips"]
+    };
+    document.getElementById("hashtagBtn").addEventListener("click", () => {
+      const niche = document.getElementById("niche").value;
+      const tags = hashtagBank[niche].join(" ");
+      caption.value = caption.value.trim() + "\n\n" + tags;
+      updateStats();
+      message.textContent = "Hashtags added for " + niche + ".";
+    });
+    renderDrafts();
       message.textContent = "Draft saved in this browser.";
+    });
+    const hashtagBank = {
+      salon: ["#SalonLife", "#BeautyStudio", "#HairCare", "#GlowUp", "#BookNow", "#SelfCareDay"],
+      cafe: ["#CafeVibes", "#CoffeeTime", "#FoodieFinds", "#BrunchSpot", "#LocalCafe", "#TasteTheMoment"],
+      car: ["#CarDealer", "#UsedCars", "#DriveHome", "#CarShopping", "#AutoLife", "#TestDrive"],
+      boutique: ["#BoutiqueStyle", "#NewArrival", "#ShopLocal", "#OOTD", "#FashionFinds", "#LimitedStock"],
+      agency: ["#BrandStrategy", "#SocialMediaMarketing", "#SmallBusiness", "#ContentMarketing", "#GrowYourBrand", "#MarketingTips"]
+    };
+    document.getElementById("hashtagBtn").addEventListener("click", () => {
+      const niche = document.getElementById("niche").value;
+      const tags = hashtagBank[niche].join(" ");
+      caption.value = caption.value.trim() + "\n\n" + tags;
+      updateStats();
+      message.textContent = "Hashtags added for " + niche + ".";
     });
     renderDrafts();
     caption.addEventListener("input", updateStats);
