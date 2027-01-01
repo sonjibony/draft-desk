@@ -30,6 +30,10 @@
   <p class="meta">Clean a messy draft, generate hooks, hashtags and captions by business type.</p>
   <textarea id="caption" placeholder="Paste your messy caption here..."></textarea>
 
+  <div class="primary-row">
+    <button id="cleanBtn">Clean draft</button>
+  </div>
+
   <div class="controls">
     <div>
       <label for="niche">Business</label>
@@ -44,15 +48,11 @@
     <div>
       <label for="captionLength">Caption size</label>
       <select id="captionLength">
-        <option value="small">Small</option>
-        <option value="mid" selected>Mid</option>
-        <option value="big">Big</option>
+        <option value="small">Short · under 100 characters</option>
+        <option value="mid" selected>Standard · 100-200 characters</option>
+        <option value="big">Detailed · 200+ characters</option>
       </select>
     </div>
-  </div>
-
-  <div class="primary-row">
-    <button id="cleanBtn">Clean draft</button>
   </div>
 
   <div class="tool-grid">
