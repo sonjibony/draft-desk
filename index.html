@@ -5,66 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Draft Desk</title>
   <style>
-    body { font-family: Georgia, serif; max-width: 680px; margin: 40px auto; padding: 24px; background: radial-gradient(circle at top, #2a1d22, #111 55%); color: #f5f0e8; min-height: 100vh; box-sizing: border-box; } h1 { font-size: 44px; margin-bottom: 6px; letter-spacing: .5px; } h2 { margin-top: 34px; font-size: 24px; }
+    body { font-family: Georgia, serif; max-width: 680px; margin: 40px auto; padding: 24px; background: radial-gradient(circle at top, #2a1d22, #111 55%); color: #f5f0e8; min-height: 100vh; box-sizing: border-box; }
+    h1 { font-size: 44px; margin-bottom: 6px; }
+    h2 { margin-top: 34px; font-size: 24px; }
     textarea { width: 100%; min-height: 160px; padding: 14px; border-radius: 12px; border: 1px solid #444; background: #1c1c1c; color: #fff; box-sizing: border-box; }
-    button { margin: 14px 8px 0 0; padding: 10px 18px; border: 1px solid #d98aa6; border-radius: 999px; background: #d98aa6; color: #111; font-weight: bold; cursor: pointer; } button:hover { background: #f0b7cb; }
+    button, select { margin: 14px 8px 0 0; padding: 10px 18px; border-radius: 999px; font-weight: bold; }
+    button { border: 1px solid #d98aa6; background: #d98aa6; color: #111; cursor: pointer; }
+    button:hover { background: #f0b7cb; }
+    select { background: #1c1c1c; color: #fff; border: 1px solid #444; }
     .meta { color: #b8b0a4; font-size: 14px; }
+    .draft-card { border:1px solid #333; border-radius:12px; padding:12px; margin:10px 0; background:#181818; white-space:pre-wrap; }
   </style>
 </head>
 <body>
   <h1>Draft Desk</h1>
-  <p class="meta">Clean a caption, count characters and hashtags.</p>
+  <p class="meta">Clean a messy draft, generate hooks, hashtags and captions by business type.</p>
   <textarea id="caption" placeholder="Paste your messy caption here..."></textarea>
-  <br />
-  <p class="meta">Choose business type for hashtags, hooks and caption ideas.</p>
-  <select id="niche" style="padding:10px;border-radius:999px;background:#1c1c1c;color:#fff;border:1px solid #444">
+
+  <p class="meta">1. Choose business type &nbsp; 2. Choose caption size</p>
+  <select id="niche">
     <option value="salon">Salon / Beauty</option>
     <option value="cafe">Cafe / Restaurant</option>
     <option value="car">Car Dealer / Auto</option>
     <option value="boutique">Boutique / Fashion</option>
     <option value="agency">Agency / Marketing</option>
   </select>
-  <button id="cleanBtn">Clean draft</button>
-  <button id="copyBtn">Copy caption</button>
-  <button id="hookBtn">Random hook</button>
-  <button id="saveBtn">Save draft</button>
-  <button id="hashtagBtn">Generate hashtags</button>
-  <select id="captionLength" style="padding:10px;border-radius:999px;background:#1c1c1c;color:#fff;border:1px solid #444">
+  <select id="captionLength">
     <option value="small">Small caption</option>
     <option value="mid" selected>Mid caption</option>
     <option value="big">Big caption</option>
   </select>
+  <br />
+  <button id="cleanBtn">Clean draft</button>
+  <button id="copyBtn">Copy caption</button>
+  <button id="hookBtn">Random hook</button>
+  <button id="hashtagBtn">Generate hashtags</button>
   <button id="captionBtn">Generate caption</button>
+  <button id="saveBtn">Save draft</button>
+
   <p id="stats" class="meta">0 characters · 0 hashtags</p>
   <p id="message" class="meta"></p>
   <h2>Saved drafts</h2>
   <div id="drafts"></div>
+
   <script>
     const caption = document.getElementById("caption");
     const stats = document.getElementById("stats");
     const message = document.getElementById("message");
+    const nicheSelect = document.getElementById("niche");
+
     function cleanCaption(text) {
       const seen = new Set();
-      const withoutDuplicateHashtags = text.replace(/#\w+/g, (tag) => {
+      const noDuplicateTags = text.replace(/#\w+/g, (tag) => {
         const key = tag.toLowerCase();
         if (seen.has(key)) return "";
         seen.add(key);
         return tag;
       });
-      return withoutDuplicateHashtags.trim().replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n");
+      return noDuplicateTags.trim().replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n");
     }
-    function updateStats() {
-      const text = caption.value;
-      const hashtags = (text.match(/#\w+/g) || []).length;
-      stats.textContent = `${text.length} characters · ${hashtags} hashtags` + (hashtags > 30 ? " · Too many hashtags, keep it under 30." : "");
-    }
-    document.getElementById("cleanBtn").addEventListener("click", () => {
-      caption.value = polishCaption(caption.value);
-      updateStats();
-      message.textContent = "Draft cleaned and polished.";
-    });
+
     function polishCaption(text) {
-      const fixes = { "i": "I", "im": "I'm", "dont": "don't", "cant": "can't", "wont": "won't", "teh": "the", "recieve": "receive", "seperate": "separate", "occured": "occurred", "availible": "available", "tomorow": "tomorrow", "beautfull": "beautiful", "resturant": "restaurant", "saloon": "salon", "hashtage": "hashtag" };
+      const fixes = { i:"I", im:"I'm", dont:"don't", cant:"can't", wont:"won't", teh:"the", recieve:"receive", seperate:"separate", occured:"occurred", availible:"available", tomorow:"tomorrow", beautfull:"beautiful", resturant:"restaurant", saloon:"salon" };
       let polished = cleanCaption(text);
       polished = polished.replace(/\b\w+\b/g, (word) => fixes[word.toLowerCase()] || word);
       polished = polished.replace(/\s+([,.!?])/g, "$1").replace(/([,.!?])(\S)/g, "$1 $2");
@@ -72,43 +74,40 @@
       if (polished && !/[.!?]$/.test(polished.trim())) polished = polished.trim() + ".";
       return polished;
     }
+
+    function updateStats() {
+      const hashtags = (caption.value.match(/#\w+/g) || []).length;
+      stats.textContent = `${caption.value.length} characters · ${hashtags} hashtags` + (hashtags > 30 ? " · Too many hashtags, keep it under 30." : "");
+    }
+
+    document.getElementById("cleanBtn").addEventListener("click", () => {
+      caption.value = polishCaption(caption.value);
+      updateStats();
+      message.textContent = "Draft cleaned and polished.";
+    });
+
     document.getElementById("copyBtn").addEventListener("click", async () => {
       if (!caption.value.trim()) { message.textContent = "Write a caption first."; return; }
       await navigator.clipboard.writeText(caption.value);
       message.textContent = "Copied. Ready to paste.";
     });
+
     const hookBank = {
       salon: ["Your hair appointment is overdue.", "Glow first, explain later.", "Book the chair before the weekend fills."],
       cafe: ["Your table is waiting.", "Coffee tastes better with a plan.", "Come hungry, leave happy."],
       car: ["This one will not sit long.", "Your next drive starts here.", "Keys ready. Are you?"],
       boutique: ["New drop, small stock.", "Your wardrobe called.", "One piece, many outfits."],
-      agency: ["Posting daily is not a strategy.", "Clear brand, clear sales.", "Your audience is scrolling. Stop them."]
+      agency: ["Posting daily is not a strategy.", "Clear brand, clear message, better sales.", "Your audience is scrolling. Stop them."]
     };
     document.getElementById("hookBtn").addEventListener("click", () => {
-      const niche = document.getElementById("niche") ? document.getElementById("niche").value : "agency";
-      const hooks = hookBank[niche];
+      const hooks = hookBank[nicheSelect.value];
       const hook = hooks[Math.floor(Math.random() * hooks.length)];
       caption.value = hook + "\n\n" + caption.value.replace(/^.*\n\n/, "");
       updateStats();
-      message.textContent = "Hook added for " + niche + ".";
+      message.textContent = "Hook added for " + nicheSelect.value + ".";
     });
-    const draftsBox = document.getElementById("drafts");
-    function getDrafts() { return JSON.parse(localStorage.getItem("draftDeskDrafts") || "[]"); }
-    function renderDrafts() {
-      const drafts = getDrafts();
-      draftsBox.innerHTML = drafts.length ? "" : '<p class="meta">No saved drafts yet.</p>';
-      drafts.forEach((draft, index) => {
-        const card = document.createElement("div");
-        card.style.cssText = "border:1px solid #333;border-radius:12px;padding:12px;margin:10px 0;background:#181818;white-space:pre-wrap";
-        const text = document.createElement("p");
-        text.textContent = draft;
-        text.addEventListener("click", () => { caption.value = draft; updateStats(); });
-        const del = document.createElement("button");
-        del.textContent = "Delete";
-        del.addEventListener("click", () => {
-          const next = getDrafts().filter((_, i) => i !== index);
-          localStorage.setItem("draftDeskDrafts", JSON.stringify(next));
-          const hashtagBank = {
+
+    const hashtagBank = {
       salon: ["#SalonLife", "#BeautyStudio", "#HairCare", "#GlowUp", "#BookNow", "#SelfCareDay"],
       cafe: ["#CafeVibes", "#CoffeeTime", "#FoodieFinds", "#BrunchSpot", "#LocalCafe", "#TasteTheMoment"],
       car: ["#CarDealer", "#UsedCars", "#DriveHome", "#CarShopping", "#AutoLife", "#TestDrive"],
@@ -116,12 +115,11 @@
       agency: ["#BrandStrategy", "#SocialMediaMarketing", "#SmallBusiness", "#ContentMarketing", "#GrowYourBrand", "#MarketingTips"]
     };
     document.getElementById("hashtagBtn").addEventListener("click", () => {
-      const niche = document.getElementById("niche").value;
-      const tags = hashtagBank[niche].join(" ");
-      caption.value = caption.value.trim() + "\n\n" + tags;
+      caption.value = caption.value.trim() + "\n\n" + hashtagBank[nicheSelect.value].join(" ");
       updateStats();
-      message.textContent = "Hashtags added for " + niche + ".";
+      message.textContent = "Hashtags added for " + nicheSelect.value + ".";
     });
+
     const captionBank = {
       salon: {
         small: "Fresh look, soft confidence. Book your appointment today.",
@@ -150,13 +148,28 @@
       }
     };
     document.getElementById("captionBtn").addEventListener("click", () => {
-      const niche = document.getElementById("niche").value;
       const length = document.getElementById("captionLength").value;
-      caption.value = captionBank[niche][length];
+      caption.value = captionBank[nicheSelect.value][length];
       updateStats();
-      message.textContent = length + " caption generated for " + niche + ". Edit it in your voice.";
+      message.textContent = length + " caption generated for " + nicheSelect.value + ".";
     });
-    renderDrafts();
+
+    const draftsBox = document.getElementById("drafts");
+    function getDrafts() { return JSON.parse(localStorage.getItem("draftDeskDrafts") || "[]"); }
+    function renderDrafts() {
+      const drafts = getDrafts();
+      draftsBox.innerHTML = drafts.length ? "" : '<p class="meta">No saved drafts yet.</p>';
+      drafts.forEach((draft, index) => {
+        const card = document.createElement("div");
+        card.className = "draft-card";
+        const text = document.createElement("p");
+        text.textContent = draft;
+        text.addEventListener("click", () => { caption.value = draft; updateStats(); });
+        const del = document.createElement("button");
+        del.textContent = "Delete";
+        del.addEventListener("click", () => {
+          localStorage.setItem("draftDeskDrafts", JSON.stringify(getDrafts().filter((_, i) => i !== index)));
+          renderDrafts();
           message.textContent = "Draft deleted.";
         });
         card.append(text, del);
@@ -168,63 +181,10 @@
       const drafts = getDrafts();
       drafts.unshift(caption.value);
       localStorage.setItem("draftDeskDrafts", JSON.stringify(drafts));
-      const hashtagBank = {
-      salon: ["#SalonLife", "#BeautyStudio", "#HairCare", "#GlowUp", "#BookNow", "#SelfCareDay"],
-      cafe: ["#CafeVibes", "#CoffeeTime", "#FoodieFinds", "#BrunchSpot", "#LocalCafe", "#TasteTheMoment"],
-      car: ["#CarDealer", "#UsedCars", "#DriveHome", "#CarShopping", "#AutoLife", "#TestDrive"],
-      boutique: ["#BoutiqueStyle", "#NewArrival", "#ShopLocal", "#OOTD", "#FashionFinds", "#LimitedStock"],
-      agency: ["#BrandStrategy", "#SocialMediaMarketing", "#SmallBusiness", "#ContentMarketing", "#GrowYourBrand", "#MarketingTips"]
-    };
-    document.getElementById("hashtagBtn").addEventListener("click", () => {
-      const niche = document.getElementById("niche").value;
-      const tags = hashtagBank[niche].join(" ");
-      caption.value = caption.value.trim() + "\n\n" + tags;
-      updateStats();
-      message.textContent = "Hashtags added for " + niche + ".";
-    });
-    const captionBank = {
-      salon: "Fresh look, soft confidence. Book your appointment today and let your hair do the talking.",
-      cafe: "Good coffee, warm food, slow moments. Visit us today and make it your little break.",
-      car: "Clean, checked and ready to drive. Message us to book a test drive before it is gone.",
-      boutique: "New arrival alert. Limited pieces, easy styling, made for your everyday pretty days. DM to order.",
-      agency: "Your brand does not need more noise. It needs a clear message, consistent posts and a plan that sells."
-    };
-    document.getElementById("captionBtn").addEventListener("click", () => {
-      const niche = document.getElementById("niche").value;
-      caption.value = captionBank[niche];
-      updateStats();
-      message.textContent = "Caption generated for " + niche + ". Edit it in your voice.";
-    });
-    renderDrafts();
+      renderDrafts();
       message.textContent = "Draft saved in this browser.";
     });
-    const hashtagBank = {
-      salon: ["#SalonLife", "#BeautyStudio", "#HairCare", "#GlowUp", "#BookNow", "#SelfCareDay"],
-      cafe: ["#CafeVibes", "#CoffeeTime", "#FoodieFinds", "#BrunchSpot", "#LocalCafe", "#TasteTheMoment"],
-      car: ["#CarDealer", "#UsedCars", "#DriveHome", "#CarShopping", "#AutoLife", "#TestDrive"],
-      boutique: ["#BoutiqueStyle", "#NewArrival", "#ShopLocal", "#OOTD", "#FashionFinds", "#LimitedStock"],
-      agency: ["#BrandStrategy", "#SocialMediaMarketing", "#SmallBusiness", "#ContentMarketing", "#GrowYourBrand", "#MarketingTips"]
-    };
-    document.getElementById("hashtagBtn").addEventListener("click", () => {
-      const niche = document.getElementById("niche").value;
-      const tags = hashtagBank[niche].join(" ");
-      caption.value = caption.value.trim() + "\n\n" + tags;
-      updateStats();
-      message.textContent = "Hashtags added for " + niche + ".";
-    });
-    const captionBank = {
-      salon: "Fresh look, soft confidence. Book your appointment today and let your hair do the talking.",
-      cafe: "Good coffee, warm food, slow moments. Visit us today and make it your little break.",
-      car: "Clean, checked and ready to drive. Message us to book a test drive before it is gone.",
-      boutique: "New arrival alert. Limited pieces, easy styling, made for your everyday pretty days. DM to order.",
-      agency: "Your brand does not need more noise. It needs a clear message, consistent posts and a plan that sells."
-    };
-    document.getElementById("captionBtn").addEventListener("click", () => {
-      const niche = document.getElementById("niche").value;
-      caption.value = captionBank[niche];
-      updateStats();
-      message.textContent = "Caption generated for " + niche + ". Edit it in your voice.";
-    });
+
     renderDrafts();
     caption.addEventListener("input", updateStats);
   </script>
