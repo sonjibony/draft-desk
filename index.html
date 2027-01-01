@@ -18,6 +18,7 @@
   <br />
   <button id="cleanBtn">Clean caption</button>
   <button id="copyBtn">Copy caption</button>
+  <button id="hookBtn">Random hook</button>
   <p id="stats" class="meta">0 characters · 0 hashtags</p>
   <p id="message" class="meta"></p>
   <script>
@@ -41,6 +42,20 @@
       if (!caption.value.trim()) { message.textContent = "Write a caption first."; return; }
       await navigator.clipboard.writeText(caption.value);
       message.textContent = "Copied. Ready to paste.";
+    });
+    const hooks = [
+      "Nobody talks about this part.",
+      "Save this before your next post.",
+      "Your caption is doing too much.",
+      "Start with the problem, not the product.",
+      "This small change made the post clearer.",
+      "Read this before you hit publish."
+    ];
+    document.getElementById("hookBtn").addEventListener("click", () => {
+      const hook = hooks[Math.floor(Math.random() * hooks.length)];
+      caption.value = hook + "\n\n" + caption.value.replace(/^.*\n\n/, "");
+      updateStats();
+      message.textContent = "Hook added at the top.";
     });
     caption.addEventListener("input", updateStats);
   </script>
