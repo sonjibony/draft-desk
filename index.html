@@ -16,9 +16,8 @@
   <p class="meta">Clean a caption, count characters and hashtags.</p>
   <textarea id="caption" placeholder="Paste your messy caption here..."></textarea>
   <br />
-  <button id="cleanBtn">Clean caption</button>
+  <button id="cleanBtn">Clean draft</button>
   <button id="copyBtn">Copy caption</button>
-  <button id="polishBtn">Polish grammar</button>
   <button id="hookBtn">Random hook</button>
   <button id="saveBtn">Save draft</button>
   <p class="meta">Choose business type for hashtags, hooks and caption ideas.</p>
@@ -55,9 +54,9 @@
       stats.textContent = `${text.length} characters · ${hashtags} hashtags` + (hashtags > 30 ? " · Too many hashtags, keep it under 30." : "");
     }
     document.getElementById("cleanBtn").addEventListener("click", () => {
-      caption.value = cleanCaption(caption.value);
+      caption.value = polishCaption(caption.value);
       updateStats();
-      message.textContent = "Caption cleaned.";
+      message.textContent = "Draft cleaned and polished.";
     });
     function polishCaption(text) {
       const fixes = { "i": "I", "im": "I'm", "dont": "don't", "cant": "can't", "wont": "won't", "teh": "the", "recieve": "receive", "seperate": "separate", "occured": "occurred", "availible": "available", "tomorow": "tomorrow", "beautfull": "beautiful", "resturant": "restaurant", "saloon": "salon", "hashtage": "hashtag" };
@@ -68,11 +67,6 @@
       if (polished && !/[.!?]$/.test(polished.trim())) polished = polished.trim() + ".";
       return polished;
     }
-    document.getElementById("polishBtn").addEventListener("click", () => {
-      caption.value = polishCaption(caption.value);
-      updateStats();
-      message.textContent = "Polished spelling, spacing and sentence starts.";
-    });
     document.getElementById("copyBtn").addEventListener("click", async () => {
       if (!caption.value.trim()) { message.textContent = "Write a caption first."; return; }
       await navigator.clipboard.writeText(caption.value);
