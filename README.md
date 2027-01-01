@@ -12,6 +12,8 @@ A tiny caption helper to clean posts, count hashtags, pick hooks and save drafts
 - Save drafts in the browser with localStorage
 - Click a saved draft to load it again
 - Delete saved drafts
+- Choose business type: salon, cafe, car dealer, boutique or agency
+- Generate hashtags, hooks and a starter caption by business type
 
 ## Run locally
 
