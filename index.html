@@ -29,6 +29,11 @@
   <button id="hookBtn">Random hook</button>
   <button id="saveBtn">Save draft</button>
   <button id="hashtagBtn">Generate hashtags</button>
+  <select id="captionLength" style="padding:10px;border-radius:999px;background:#1c1c1c;color:#fff;border:1px solid #444">
+    <option value="small">Small caption</option>
+    <option value="mid" selected>Mid caption</option>
+    <option value="big">Big caption</option>
+  </select>
   <button id="captionBtn">Generate caption</button>
   <p id="stats" class="meta">0 characters · 0 hashtags</p>
   <p id="message" class="meta"></p>
@@ -118,17 +123,38 @@
       message.textContent = "Hashtags added for " + niche + ".";
     });
     const captionBank = {
-      salon: "Fresh look, soft confidence. Book your appointment today and let your hair do the talking.",
-      cafe: "Good coffee, warm food, slow moments. Visit us today and make it your little break.",
-      car: "Clean, checked and ready to drive. Message us to book a test drive before it is gone.",
-      boutique: "New arrival alert. Limited pieces, easy styling, made for your everyday pretty days. DM to order.",
-      agency: "Your brand does not need more noise. It needs a clear message, consistent posts and a plan that sells."
+      salon: {
+        small: "Fresh look, soft confidence. Book your appointment today.",
+        mid: "Fresh look, soft confidence. Book your appointment today and let your hair do the talking.",
+        big: "Fresh look, soft confidence. Book your appointment today and let your hair do the talking. Walk in tired, walk out glowing. Limited slots this week, so message us now to reserve your chair."
+      },
+      cafe: {
+        small: "Good coffee, warm food, slow moments. Visit us today.",
+        mid: "Good coffee, warm food, slow moments. Visit us today and make it your little break.",
+        big: "Good coffee, warm food, slow moments. Visit us today and make it your little break from the busy day. Bring a friend, pick your favourite corner, and stay a little longer."
+      },
+      car: {
+        small: "Clean, checked and ready to drive. Message us for a test drive.",
+        mid: "Clean, checked and ready to drive. Message us to book a test drive before it is gone.",
+        big: "Clean, checked and ready to drive. Message us to book a test drive before it is gone. Financing options are available, and our team will help you choose the right car for your budget."
+      },
+      boutique: {
+        small: "New arrival alert. Limited pieces. DM to order.",
+        mid: "New arrival alert. Limited pieces, easy styling, made for your everyday pretty days. DM to order.",
+        big: "New arrival alert. Limited pieces, easy styling, made for your everyday pretty days. Pair it with your favourite bag, keep it simple, and let the outfit speak. DM to order before your size sells out."
+      },
+      agency: {
+        small: "Clear brand, clear message, better sales.",
+        mid: "Your brand does not need more noise. It needs a clear message, consistent posts and a plan that sells.",
+        big: "Your brand does not need more noise. It needs a clear message, consistent posts and a plan that sells. We help small businesses look trusted, post with direction and turn followers into customers."
+      }
     };
     document.getElementById("captionBtn").addEventListener("click", () => {
       const niche = document.getElementById("niche").value;
-      caption.value = captionBank[niche];
+      const length = document.getElementById("captionLength").value;
+      caption.value = captionBank[niche][length];
       updateStats();
-      message.textContent = "Caption generated for " + niche + ". Edit it in your voice.";
+      message.textContent = length + " caption generated for " + niche + ". Edit it in your voice.";
     });
     renderDrafts();
           message.textContent = "Draft deleted.";
