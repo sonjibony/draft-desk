@@ -48,3 +48,7 @@ Open `index.html` in a browser, or use VS Code Live Server.
 ## Project note
 
 Draft Desk is the first small project in a 2027 series of tiny useful web apps, built one push at a time.
+
+## License
+
+© 2027 Sonjibony. All rights reserved.
