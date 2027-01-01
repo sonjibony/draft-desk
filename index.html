@@ -55,19 +55,20 @@
       await navigator.clipboard.writeText(caption.value);
       message.textContent = "Copied. Ready to paste.";
     });
-    const hooks = [
-      "Nobody talks about this part.",
-      "Save this before your next post.",
-      "Your caption is doing too much.",
-      "Start with the problem, not the product.",
-      "This small change made the post clearer.",
-      "Read this before you hit publish."
-    ];
+    const hookBank = {
+      salon: ["Your hair appointment is overdue.", "Glow first, explain later.", "Book the chair before the weekend fills."],
+      cafe: ["Your table is waiting.", "Coffee tastes better with a plan.", "Come hungry, leave happy."],
+      car: ["This one will not sit long.", "Your next drive starts here.", "Keys ready. Are you?"],
+      boutique: ["New drop, small stock.", "Your wardrobe called.", "One piece, many outfits."],
+      agency: ["Posting daily is not a strategy.", "Clear brand, clear sales.", "Your audience is scrolling. Stop them."]
+    };
     document.getElementById("hookBtn").addEventListener("click", () => {
+      const niche = document.getElementById("niche") ? document.getElementById("niche").value : "agency";
+      const hooks = hookBank[niche];
       const hook = hooks[Math.floor(Math.random() * hooks.length)];
       caption.value = hook + "\n\n" + caption.value.replace(/^.*\n\n/, "");
       updateStats();
-      message.textContent = "Hook added at the top.";
+      message.textContent = "Hook added for " + niche + ".";
     });
     const draftsBox = document.getElementById("drafts");
     function getDrafts() { return JSON.parse(localStorage.getItem("draftDeskDrafts") || "[]"); }
