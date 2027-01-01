@@ -31,7 +31,7 @@
     function updateStats() {
       const text = caption.value;
       const hashtags = (text.match(/#\w+/g) || []).length;
-      stats.textContent = `${text.length} characters · ${hashtags} hashtags`;
+      stats.textContent = `${text.length} characters · ${hashtags} hashtags` + (hashtags > 30 ? " · Too many hashtags, keep it under 30." : "");
     }
     document.getElementById("cleanBtn").addEventListener("click", () => {
       caption.value = cleanCaption(caption.value);
