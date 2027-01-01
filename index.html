@@ -60,13 +60,10 @@
     <button id="hookBtn">Random hook</button>
     <button id="hashtagBtn">Hashtags</button>
     <button id="copyBtn">Copy</button>
-    <button id="saveBtn">Save draft</button>
   </div>
 
   <p id="stats" class="meta">0 characters · 0 hashtags</p>
   <p id="message" class="meta"></p>
-  <h2>Saved drafts</h2>
-  <div id="drafts"></div>
 
   <script>
     const caption = document.getElementById("caption");
@@ -174,38 +171,6 @@
       message.textContent = length + " caption generated for " + nicheSelect.value + ".";
     });
 
-    const draftsBox = document.getElementById("drafts");
-    function getDrafts() { return JSON.parse(localStorage.getItem("draftDeskDrafts") || "[]"); }
-    function renderDrafts() {
-      const drafts = getDrafts();
-      draftsBox.innerHTML = drafts.length ? "" : '<p class="meta">No saved drafts yet.</p>';
-      drafts.forEach((draft, index) => {
-        const card = document.createElement("div");
-        card.className = "draft-card";
-        const text = document.createElement("p");
-        text.textContent = draft;
-        text.addEventListener("click", () => { caption.value = draft; updateStats(); });
-        const del = document.createElement("button");
-        del.textContent = "Delete";
-        del.addEventListener("click", () => {
-          localStorage.setItem("draftDeskDrafts", JSON.stringify(getDrafts().filter((_, i) => i !== index)));
-          renderDrafts();
-          message.textContent = "Draft deleted.";
-        });
-        card.append(text, del);
-        draftsBox.appendChild(card);
-      });
-    }
-    document.getElementById("saveBtn").addEventListener("click", () => {
-      if (!caption.value.trim()) { message.textContent = "Write a caption first."; return; }
-      const drafts = getDrafts();
-      drafts.unshift(caption.value);
-      localStorage.setItem("draftDeskDrafts", JSON.stringify(drafts));
-      renderDrafts();
-      message.textContent = "Draft saved in this browser.";
-    });
-
-    renderDrafts();
     caption.addEventListener("input", updateStats);
   </script>
 </body>
