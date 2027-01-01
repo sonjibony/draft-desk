@@ -15,6 +15,14 @@
     select { background: #1c1c1c; color: #fff; border: 1px solid #444; }
     .meta { color: #b8b0a4; font-size: 14px; }
     .draft-card { border:1px solid #333; border-radius:12px; padding:12px; margin:10px 0; background:#181818; white-space:pre-wrap; }
+    .controls { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+    .controls label { color:#b8b0a4; font-size:13px; display:block; margin-bottom:6px; }
+    .controls select { width:100%; margin:0; box-sizing:border-box; }
+    .primary-row { margin-top:18px; }
+    .primary-row button { width:100%; margin:0; padding:14px; font-size:16px; }
+    .tool-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+    .tool-grid button { margin:0; background:transparent; color:#f0b7cb; }
+    .tool-grid button:hover { background:#2a1d22; }
   </style>
 </head>
 <body>
@@ -22,26 +30,38 @@
   <p class="meta">Clean a messy draft, generate hooks, hashtags and captions by business type.</p>
   <textarea id="caption" placeholder="Paste your messy caption here..."></textarea>
 
-  <p class="meta">1. Choose business type &nbsp; 2. Choose caption size</p>
-  <select id="niche">
-    <option value="salon">Salon / Beauty</option>
-    <option value="cafe">Cafe / Restaurant</option>
-    <option value="car">Car Dealer / Auto</option>
-    <option value="boutique">Boutique / Fashion</option>
-    <option value="agency">Agency / Marketing</option>
-  </select>
-  <select id="captionLength">
-    <option value="small">Small caption</option>
-    <option value="mid" selected>Mid caption</option>
-    <option value="big">Big caption</option>
-  </select>
-  <br />
-  <button id="cleanBtn">Clean draft</button>
-  <button id="copyBtn">Copy caption</button>
-  <button id="hookBtn">Random hook</button>
-  <button id="hashtagBtn">Generate hashtags</button>
-  <button id="captionBtn">Generate caption</button>
-  <button id="saveBtn">Save draft</button>
+  <div class="controls">
+    <div>
+      <label for="niche">Business</label>
+      <select id="niche">
+        <option value="salon">Salon / Beauty</option>
+        <option value="cafe">Cafe / Restaurant</option>
+        <option value="car">Car Dealer / Auto</option>
+        <option value="boutique">Boutique / Fashion</option>
+        <option value="agency">Agency / Marketing</option>
+      </select>
+    </div>
+    <div>
+      <label for="captionLength">Caption size</label>
+      <select id="captionLength">
+        <option value="small">Small</option>
+        <option value="mid" selected>Mid</option>
+        <option value="big">Big</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="primary-row">
+    <button id="cleanBtn">Clean draft</button>
+  </div>
+
+  <div class="tool-grid">
+    <button id="captionBtn">Generate caption</button>
+    <button id="hookBtn">Random hook</button>
+    <button id="hashtagBtn">Hashtags</button>
+    <button id="copyBtn">Copy</button>
+    <button id="saveBtn">Save draft</button>
+  </div>
 
   <p id="stats" class="meta">0 characters · 0 hashtags</p>
   <p id="message" class="meta"></p>
