@@ -37,9 +37,36 @@
     .tool-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
     .tool-grid button { margin:0; background:transparent; color:#f0b7cb; }
     .tool-grid button:hover { background:#2a1d22; }
+    .petal-layer { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+    body > *:not(.petal-layer) { position:relative; z-index:1; }
+    .petal {
+      position:absolute; top:-40px;
+      width:18px; height:14px;
+      background: radial-gradient(circle at 30% 30%, #fff5f8 0%, #f7c8d8 38%, #e89bb8 72%, rgba(232,155,184,.55) 100%);
+      border-radius: 80% 0 80% 0;
+      box-shadow: inset -3px -2px 6px rgba(190,90,130,.25), 0 2px 8px rgba(0,0,0,.18);
+      opacity:.85;
+      filter: blur(.2px);
+      animation: petalFall linear infinite;
+      transform-origin: center;
+    }
+    .petal::after {
+      content:""; position:absolute; left:8px; top:1px; width:1px; height:12px;
+      background: linear-gradient(rgba(255,255,255,.75), rgba(190,90,130,.15));
+      transform: rotate(38deg);
+    }
+    @keyframes petalFall {
+      0% { transform: translate3d(0,-40px,0) rotate(0deg) rotateX(0deg); opacity:0; }
+      8% { opacity:.9; }
+      25% { transform: translate3d(45px,25vh,0) rotate(95deg) rotateX(55deg); }
+      50% { transform: translate3d(-35px,52vh,0) rotate(190deg) rotateX(0deg); }
+      75% { transform: translate3d(55px,78vh,0) rotate(285deg) rotateX(65deg); }
+      100% { transform: translate3d(-20px,110vh,0) rotate(380deg) rotateX(0deg); opacity:.15; }
+    }
   </style>
 </head>
 <body>
+  <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
   <h1>Draft Desk</h1>
   <p class="meta">Clean a messy draft, generate hooks, hashtags and captions by business type.</p>
   <textarea id="caption" placeholder="Paste your messy caption here..."></textarea>
@@ -185,6 +212,19 @@
       message.textContent = length + " caption generated for " + nicheSelect.value + ".";
     });
 
+    const petalLayer = document.getElementById("petalLayer");
+    for (let i = 0; i < 26; i++) {
+      const petal = document.createElement("span");
+      petal.className = "petal";
+      const size = 10 + Math.random() * 16;
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.width = size + "px";
+      petal.style.height = size * 0.78 + "px";
+      petal.style.animationDuration = 9 + Math.random() * 10 + "s";
+      petal.style.animationDelay = -Math.random() * 14 + "s";
+      petal.style.opacity = 0.45 + Math.random() * 0.45;
+      petalLayer.appendChild(petal);
+    }
     caption.addEventListener("input", updateStats);
   </script>
 </body>
