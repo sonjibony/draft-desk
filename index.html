@@ -68,8 +68,18 @@
       drafts.forEach((draft, index) => {
         const card = document.createElement("div");
         card.style.cssText = "border:1px solid #333;border-radius:12px;padding:12px;margin:10px 0;background:#181818;white-space:pre-wrap";
-        card.textContent = draft;
-        card.addEventListener("click", () => { caption.value = draft; updateStats(); });
+        const text = document.createElement("p");
+        text.textContent = draft;
+        text.addEventListener("click", () => { caption.value = draft; updateStats(); });
+        const del = document.createElement("button");
+        del.textContent = "Delete";
+        del.addEventListener("click", () => {
+          const next = getDrafts().filter((_, i) => i !== index);
+          localStorage.setItem("draftDeskDrafts", JSON.stringify(next));
+          renderDrafts();
+          message.textContent = "Draft deleted.";
+        });
+        card.append(text, del);
         draftsBox.appendChild(card);
       });
     }
