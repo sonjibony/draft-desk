@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Draft Desk</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 20px; background: #111; color: #f5f0e8; }
+    textarea { width: 100%; min-height: 160px; padding: 14px; border-radius: 12px; border: 1px solid #444; background: #1c1c1c; color: #fff; }
+    button { margin-top: 14px; padding: 10px 18px; border: 0; border-radius: 999px; background: #d98aa6; color: #111; font-weight: bold; cursor: pointer; }
+    .meta { color: #b8b0a4; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Draft Desk</h1>
+  <p class="meta">Clean a caption, count characters and hashtags.</p>
+  <textarea id="caption" placeholder="Paste your messy caption here..."></textarea>
+  <br />
+  <button id="cleanBtn">Clean caption</button>
+  <p id="stats" class="meta">0 characters · 0 hashtags</p>
+
+  <script>
+    const caption = document.getElementById("caption");
+    const stats = document.getElementById("stats");
+
+    function cleanCaption(text) {
+      return text.trim().replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n");
+    }
+
+    function updateStats() {
+      const text = caption.value;
+      const hashtags = (text.match(/#\w+/g) || []).length;
+      stats.textContent = `${text.length} characters · ${hashtags} hashtags`;
+    }
+
+    document.getElementById("cleanBtn").addEventListener("click", () => {
+      caption.value = cleanCaption(caption.value);
+      updateStats();
+    });
+
+    caption.addEventListener("input", updateStats);
+  </script>
+</body>
+</html>
